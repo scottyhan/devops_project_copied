@@ -1,0 +1,28 @@
+## JDK21 빌더 실패 이유
+
+Started by user admin
+Running as SYSTEM
+Building remotely on MAVENBUILDER in workspace /opt/jenkins/workspace/Build JDK 21 MVN3.9.9
+The recommended git tool is: NONE
+No credentials specified
+ > git rev-parse --resolve-git-dir /opt/jenkins/workspace/Build JDK 21 MVN3.9.9/.git # timeout=10
+Fetching changes from the remote Git repository
+ > git config remote.origin.url https://github.com/scottyhan/devops_project_copied.git # timeout=10
+Fetching upstream changes from https://github.com/scottyhan/devops_project_copied.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.34.1'
+ > git fetch --tags --force --progress -- https://github.com/scottyhan/devops_project_copied.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git rev-parse refs/remotes/origin/scott_devops^{commit} # timeout=10
+Checking out Revision 6605f68c9acba56da019e5c9c11614707d69b8ee (refs/remotes/origin/scott_devops)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 6605f68c9acba56da019e5c9c11614707d69b8ee # timeout=10
+Commit message: "SSH Key Replaced"
+ > git rev-list --no-walk 6605f68c9acba56da019e5c9c11614707d69b8ee # timeout=10
+[Build JDK 21 MVN3.9.9] $ /opt/jenkins/tools/hudson.tasks.Maven_MavenInstallation/MAVEN3.9.14/bin/mvn install
+The JAVA_HOME environment variable is not defined correctly,
+this environment variable is needed to run this program.
+Build step 'Invoke top-level Maven targets' marked build as failure
+Archiving artifacts
+Finished: FAILURE
+
+=> 빌더 configure 설정에 JDK17로 설정되어있어서 JDK21의 경로를 못찾음..
